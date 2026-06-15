@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-dark: #1e3a5f;
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --accent-orange: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  font-family: 'Source Han Sans CN', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+.numbers-font {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+}
+
+@layer components {
+  .industrial-card {
+    @apply bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .industrial-btn-primary {
+    @apply bg-gradient-to-r from-[#1e3a5f] to-[#2563eb] text-white px-4 py-2 rounded font-medium 
+           hover:from-[#2563eb] hover:to-[#3b82f6] transition-all duration-200;
+  }
+
+  .industrial-btn-secondary {
+    @apply bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded font-medium 
+           hover:bg-slate-50 hover:border-slate-400 transition-all duration-200;
+  }
+
+  .industrial-input {
+    @apply w-full px-3 py-2 border border-slate-300 rounded focus:outline-none focus:ring-2 
+           focus:ring-blue-500 focus:border-transparent transition-all duration-200;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2;
+  }
+
+  .data-label {
+    @apply text-sm text-slate-500;
+  }
+
+  .data-value {
+    @apply text-base font-medium text-slate-800 numbers-font;
+  }
+
+  .kpi-card {
+    @apply bg-gradient-to-br from-white to-slate-50 p-5 rounded-lg border border-slate-200;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block mr-1.5;
+  }
+}
+
+.ant-layout {
+  background: #f1f5f9;
+}
+
+.ant-layout-sider {
+  background: linear-gradient(180deg, #1e3a5f 0%, #0f172a 100%) !important;
+}
+
+.ant-menu-dark {
+  background: transparent !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%) !important;
+}
+
+.ant-card {
+  border-radius: 8px;
+}
+
+.ant-table-thead > tr > th {
+  background: #f8fafc !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+}
+
+.ant-btn-primary {
+  background: linear-gradient(90deg, #1e3a5f 0%, #2563eb 100%);
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
